@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniPin - BGMI UC Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c14;color:#fff;font-family:Inter,Arial,sans-serif}
+:root{--orange:#ff963e;--panel:#121c2b;--border:#29394e;--muted:#9aa9bb}
+button,input,a{font-family:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+header{height:70px;background:#0e1725;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900}.logo span{color:var(--orange)}
+nav{display:flex;gap:22px}
+nav a{color:#b8c4d3;text-decoration:none;font-size:12px;transition:color .15s}
+nav a:hover{color:#fff}
+.sign{background:#202e42;color:white;border:1px solid var(--border);padding:11px 17px;border-radius:8px;cursor:pointer;font-weight:600}
+.sign:hover{border-color:#445c7a}
+
+.container{width:min(1150px,92%);margin:auto}
+.hero{margin-top:25px;padding:45px;border:1px solid #34445c;border-radius:19px;background:linear-gradient(90deg,#101a2af5,#152238d9),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400') center/cover}
+.tag{display:inline-block;background:#ff963e22;color:#ffb77d;padding:8px 13px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:1px}
+.hero h1{font-size:40px;line-height:1.2;margin:14px 0 10px}.hero h1 span{color:var(--orange)}
+.hero p{color:#b7c3d2;font-size:13px;line-height:1.8;max-width:520px;margin:0 0 22px}
+.orange{background:var(--orange);color:#15100a;border:0;padding:14px 20px;border-radius:9px;font-weight:900;cursor:pointer;transition:filter .15s}
+.orange:hover{filter:brightness(1.06)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 30px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px}
+.stat b{font-size:21px;display:block}.stat p{font-size:10px;color:var(--muted);margin:4px 0 0}
+
+h2{font-size:21px;margin:0 0 4px}.muted{color:var(--muted);font-size:12px;margin:0}
+.game{display:flex;align-items:center;gap:15px;padding:16px;background:#172439;border:1px solid #344963;border-radius:14px}
+.game img{width:72px;height:72px;object-fit:contain;background:#09111e;border-radius:10px;padding:5px}
+.game h3{font-size:15px;margin:0 0 8px}.available{margin-left:auto;color:#27d48c;font-size:10px;font-weight:bold;white-space:nowrap}
+
+.section-head{margin:32px 0 15px}
+.layout{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.toolbar{display:flex;gap:10px;margin-bottom:14px}
+.search,.field{width:100%;background:#09111e;border:1px solid #34445b;color:white;padding:13px;border-radius:9px;outline:none}
+.search:focus,.field:focus{border-color:var(--orange)}
+.count{white-space:nowrap;background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:9px;font-size:10px;color:var(--muted);display:flex;align-items:center}
+
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pack{position:relative;text-align:left;background:var(--panel);color:white;border:1px solid var(--border);border-radius:12px;padding:11px;cursor:pointer;transition:.2s}
+.pack:hover{border-color:var(--orange);transform:translateY(-3px)}
+.pack.active{border:2px solid var(--orange);padding:10px;background:#30241d}
+.pack img{width:100%;height:75px;object-fit:contain;background:radial-gradient(circle,#443020,#101927);border-radius:8px;margin-bottom:9px}
+.uc-name{font-size:14px;font-weight:900}
+.uc-price{color:var(--orange);font-size:16px;font-weight:900;margin-top:8px}
+.uc-sub{color:var(--muted);font-size:9px;margin-top:5px}
+.popular{position:absolute;right:0;top:0;background:var(--orange);color:#111;padding:5px 7px;font-size:8px;font-weight:900;border-radius:0 10px 0 8px}
+
+.order{position:sticky;top:85px}
+.step{font-size:10px;letter-spacing:1px;color:var(--orange);font-weight:900}
+.order h3{font-size:17px;margin:6px 0 12px}
+.label{display:block;font-size:12px;color:#bac6d5;margin-bottom:6px}
+.hint{font-size:10px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+hr{border:0;border-top:1px solid var(--border);margin:17px 0}
+.row{display:flex;justify-content:space-between;gap:10px;margin:13px 0;font-size:12px;color:#b3c0d0}
+.row strong{color:white;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:bold}
+.total strong{font-size:23px;color:var(--orange)}
+.checkout{width:100%;margin-top:20px;padding:15px;background:var(--orange);color:#15100a;border:0;border-radius:10px;font-weight:900;cursor:pointer}
+.checkout:hover{filter:brightness(1.06)}
+.secure{text-align:center;font-size:10px;color:var(--muted);margin:12px 0 0}
+
+.payment{display:none;max-width:600px;margin:35px auto 50px;text-align:center}
+.payment h2{margin-top:10px}
+.qr{width:210px;height:210px;object-fit:contain;background:white;padding:8px;border-radius:12px;margin:18px auto;display:block}
+.options{display:flex;gap:10px;max-width:400px;margin:15px auto}
+.options button{flex:1;background:#202e42;color:white;border:1px solid var(--border);padding:13px;border-radius:9px;cursor:pointer;font-weight:700}
+.options button.active{background:var(--orange);color:#111;border-color:var(--orange)}
+.upi{display:none;background:#09111e;padding:17px;border:1px solid var(--border);border-radius:12px;max-width:400px;margin:15px auto}
+.upi h3{color:var(--orange);overflow-wrap:anywhere;margin:6px 0 12px}
+
+.pay-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pay-app-btn{border:0;border-radius:9px;padding:12px 10px;font-weight:800;font-size:12px;cursor:pointer;color:#fff;transition:filter .15s}
+.pay-app-btn:hover{filter:brightness(1.08)}
+.phonepe{background:#5f259f}
+.wapay{background:#128c7e}
+.generic-upi{grid-column:1 / -1;background:#202e42;border:1px solid var(--border)}
+
+.timer{display:flex;justify-content:space-between;align-items:center;background:#09111e;padding:15px;border-radius:10px;max-width:400px;margin:20px auto;font-size:12px}
+.timer strong{color:#ffb45c;font-size:18px}
+.telegram{width:100%;max-width:400px;background:#229ED9;color:white;border:0;border-radius:10px;padding:15px;font-weight:900;cursor:pointer}
+.telegram:hover{filter:brightness(1.06)}
+.payment .muted:last-child{margin-top:10px}
+
+footer{background:#0e1725;border-top:1px solid var(--border);padding:28px;text-align:center;color:var(--muted);font-size:11px;line-height:2;margin-top:40px}
+.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26364d;border:1px solid #3c5273;padding:13px 20px;border-radius:10px;z-index:30;font-size:12px}
+
+@media(max-width:850px){.layout{grid-template-columns:1fr}.order{position:static}}
+@media(max-width:520px){
+  header{padding:0 4%;height:62px}
+  nav{display:none}
+  .hero{padding:25px}
+  .hero h1{font-size:29px}
+  .packs{grid-template-columns:repeat(2,1fr)}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat b{font-size:16px}
+  .game img{width:58px;height:58px}
+  .game h3{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">U<span>ni</span>Pin</div>
+  <nav aria-label="Primary Navigation">
+    <a href="#home">Home</a>
+    <a href="#store">UC Packages</a>
+    <a href="#payment">Payment</a>
+  </nav>
+  <button type="button" class="sign" id="signInBtn">Sign In</button>
+</header>
+
+<main class="container">
+
+  <section class="hero" id="home">
+    <span class="tag">PREMIUM GAMING STORE</span>
+    <h1>LEVEL UP YOUR<br><span>GAMING EXPERIENCE.</span></h1>
+    <p>Explore premium BGMI UC packages. Select your package and submit your order easily.</p>
+    <button type="button" class="orange" id="exploreBtn">EXPLORE PACKAGES →</button>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>25+</b><p>UC PACKAGES</p></div>
+    <div class="stat"><b>24/7</b><p>ORDER SUPPORT</p></div>
+    <div class="stat"><b>UPI</b><p>PAYMENT OPTIONS</p></div>
+  </div>
+
+  <div class="section-head">
+    <h2>Select Your Game</h2>
+    <p class="muted">Choose a game to continue</p>
+  </div>
+
+  <div class="game">
+    <img src="https://i.ibb.co/v688dcFf/IMG-4896.png" alt="BGMI UC">
+    <div>
+      <h3>BATTLEGROUNDS MOBILE INDIA</h3>
+      <div class="muted">BGMI • UC TOP UP</div>
+    </div>
+    <div class="available">● AVAILABLE</div>
+  </div>
+
+  <section id="store">
+    <div class="section-head">
+      <h2>Select Your UC Package</h2>
+      <p class="muted">25 unique packages • Select one package</p>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search UC packages by UC or price..." aria-label="Search UC packages">
+      <div id="count" class="count">25 PACKS</div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="packs" id="packGrid"></div>
+        <div id="noResults" class="panel" style="display:none;text-align:center">No packages found.</div>
+      </div>
+
+      <aside class="panel order" aria-label="Order Summary">
+        <div class="step">STEP 01 — ACCOUNT DETAILS</div>
+        <h3>Player Information</h3>
+        <label class="label" for="playerId">BGMI Player ID</label>
+        <input id="playerId" class="field" type="text" inputmode="numeric" maxlength="20" placeholder="Enter your numeric Player ID">
+        <p class="hint">Please check your Player ID carefully before ordering.</p>
+        <hr>
+        <div class="step">STEP 02 — ORDER SUMMARY</div>
+        <h3>Your Order</h3>
+        <div class="row"><span>Game</span><strong>BGMI</strong></div>
+        <div class="row"><span>UC Package</span><strong id="sumUC">13,000 UC</strong></div>
+        <div class="row"><span>Payment Method</span><strong id="sumMethod">QR Code</strong></div>
+        <hr>
+        <div class="total">Total Amount <strong id="sumPrice">₹1,500</strong></div>
+        <button type="button" class="checkout" id="checkoutBtn">CONTINUE TO PAYMENT →</button>
+        <p class="secure">🔒 Secure order details</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel payment" id="payment" aria-live="polite">
+    <span class="tag">STEP 03 — PAYMENT</span>
+    <h2>Complete Your Order</h2>
+    <p id="paymentSummary" class="muted"></p>
+
+    <div id="qrBox">
+      <img class="qr" src="https://i.ibb.co/Nd9pjcrC/IMG-4694.jpg" alt="Payment QR Code">
+    </div>
+
+    <div id="upiBox" class="upi">
+      <p class="muted">YOUR UPI PAYMENT ID</p>
+      <h3 id="upiDisplay">9376787976@ybl</h3>
+      <button type="button" class="sign" id="copyUpiBtn">COPY UPI ID</button>
+
+      <div class="pay-apps">
+        <button type="button" class="pay-app-btn phonepe" id="phonePeBtn">Pay via PhonePe</button>
+        <button type="button" class="pay-app-btn wapay" id="waPayBtn">Pay via WhatsApp Pay</button>
+        <button type="button" class="pay-app-btn generic-upi" id="anyUpiBtn">Open Any UPI App</button>
+      </div>
+    </div>
+
+    <div class="options" role="group" aria-label="Payment method">
+      <button type="button" id="qrBtn" class="active">QR CODE</button>
+      <button type="button" id="upiBtn">UPI ID / APP</button>
+    </div>
+
+    <div class="timer">
+      <span>Payment session expires in</span>
+      <strong id="timer">10:00</strong>
+    </div>
+
+    <button type="button" class="telegram" id="sendOrderBtn">✈ I HAVE COMPLETED PAYMENT (TELEGRAM)</button>
+    <p class="muted">After payment, submit your order on Telegram (@sharkcarding) for verification.</p>
+  </section>
+
+</main>
+
+<footer>
+  <b>UniPin Gaming Store</b><br>
+  Premium gaming top-up storefront.<br>
+  Independent demo store. Not affiliated with KRAFTON.<br>
+  UC quantities and prices are store-configured. Verify before sale.
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CONFIG = {
+  telegramUsername: "sharkcarding",
+  upiID: "9376787976@ybl",
+  payeeName: "UniPin Store",
+  imageURL: "https://i.ibb.co/v688dcFf/IMG-4896.png",
+  popularIndices: [0, 8, 14, 22],
+  sessionSeconds: 600
+};
+
+const PACKS = [
+  { uc: 13000, price: 1500 },
+  { uc: 14500, price: 2000 },
+  { uc: 16000, price: 2500 },
+  { uc: 17500, price: 3000 },
+  { uc: 19000, price: 3500 },
+  { uc: 20500, price: 4000 },
+  { uc: 22000, price: 4500 },
+  { uc: 23500, price: 5000 },
+  { uc: 25000, price: 5500 },
+  { uc: 26500, price: 6000 },
+  { uc: 28000, price: 6500 },
+  { uc: 29500, price: 7000 },
+  { uc: 31000, price: 7500 },
+  { uc: 32500, price: 8000 },
+  { uc: 34000, price: 8500 },
+  { uc: 35500, price: 9000 },
+  { uc: 37000, price: 9500 },
+  { uc: 38500, price: 10000 },
+  { uc: 40000, price: 11000 },
+  { uc: 42000, price: 12000 },
+  { uc: 44000, price: 13000 },
+  { uc: 46000, price: 14000 },
+  { uc: 48000, price: 16000 },
+  { uc: 50000, price: 18000 },
+  { uc: 55000, price: 20000 }
+];
+
+const state = {
+  selectedIndex: 0,
+  method: "qr",
+  secondsLeft: CONFIG.sessionSeconds,
+  timerId: null,
+  toastId: null
+};
+
+const els = {
+  search: document.getElementById("search"),
+  count: document.getElementById("count"),
+  packGrid: document.getElementById("packGrid"),
+  noResults: document.getElementById("noResults"),
+  playerId: document.getElementById("playerId"),
+  sumUC: document.getElementById("sumUC"),
+  sumPrice: document.getElementById("sumPrice"),
+  sumMethod: document.getElementById("sumMethod"),
+  checkoutBtn: document.getElementById("checkoutBtn"),
+  payment: document.getElementById("payment"),
+  paymentSummary: document.getElementById("paymentSummary"),
+  qrBox: document.getElementById("qrBox"),
+  upiBox: document.getElementById("upiBox"),
+  upiDisplay: document.getElementById("upiDisplay"),
+  qrBtn: document.getElementById("qrBtn"),
+  upiBtn: document.getElementById("upiBtn"),
+  copyUpiBtn: document.getElementById("copyUpiBtn"),
+  phonePeBtn: document.getElementById("phonePeBtn"),
+  waPayBtn: document.getElementById("waPayBtn"),
+  anyUpiBtn: document.getElementById("anyUpiBtn"),
+  timer: document.getElementById("timer"),
+  sendOrderBtn: document.getElementById("sendOrderBtn"),
+  signInBtn: document.getElementById("signInBtn"),
+  exploreBtn: document.getElementById("exploreBtn"),
+  toast: document.getElementById("toast")
+};
+
+function formatINR(amount) {
+  return "₹" + amount.toLocaleString("en-IN");
+}
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.style.display = "block";
+  clearTimeout(state.toastId);
+  state.toastId = setTimeout(() => {
+    els.toast.style.display = "none";
+  }, 2800);
+}
+
+function getFilteredPacks() {
+  const query = els.search.value.trim().toLowerCase().replace(/,/g, "");
+  if (!query) return PACKS;
+  return PACKS.filter(
+    (pack) => pack.uc.toString().includes(query) || pack.price.toString().includes(query)
+  );
+}
+
+function renderPacks() {
+  const list = getFilteredPacks();
+  els.count.textContent = `${list.length} PACKS`;
+  els.noResults.style.display = list.length ? "none" : "block";
+
+  els.packGrid.innerHTML = list
+    .map((pack) => {
+      const idx = PACKS.indexOf(pack);
+      const isActive = idx === state.selectedIndex;
+      const isPopular = CONFIG.popularIndices.includes(idx);
+      return `
+        <button type="button" class="pack ${isActive ? "active" : ""}" data-index="${idx}" aria-pressed="${isActive}">
+          ${isPopular ? '<span class="popular">POPULAR</span>' : ""}
+          <img src="${CONFIG.imageURL}" alt="${pack.uc.toLocaleString("en-IN")} BGMI UC">
+          <div class="uc-name">${pack.uc.toLocaleString("en-IN")} UC</div>
+          <div class="uc-price">${formatINR(pack.price)}</div>
+          <div class="uc-sub">BGMI UC PACKAGE</div>
+        </button>
+      `;
+    })
+    .join("");
+}
+
+function updateSummary() {
+  const pack = PACKS[state.selectedIndex];
+  els.sumUC.textContent = `${pack.uc.toLocaleString("en-IN")} UC`;
+  els.sumPrice.textContent = formatINR(pack.price);
+  els.sumMethod.textContent = state.method === "qr" ? "QR Code" : "UPI ID / App";
+}
+
+function choosePaymentMethod(type) {
+  state.method = type;
+  const isQR = type === "qr";
+  els.qrBox.style.display = isQR ? "block" : "none";
+  els.upiBox.style.display = isQR ? "none" : "block";
+  els.qrBtn.classList.toggle("active", isQR);
+  els.upiBtn.classList.toggle("active", !isQR);
+  updateSummary();
+}
+
+function renderTimer() {
+  const mins = Math.floor(state.secondsLeft / 60);
+  const secs = state.secondsLeft % 60;
+  els.timer.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function startSessionTimer() {
+  clearInterval(state.timerId);
+  state.secondsLeft = CONFIG.sessionSeconds;
+  renderTimer();
+  state.timerId = setInterval(() => {
+    if (state.secondsLeft > 0) {
+      state.secondsLeft -= 1;
+      renderTimer();
+    } else {
+      clearInterval(state.timerId);
+      els.timer.textContent = "EXPIRED";
+    }
+  }, 1000);
+}
+
+function getValidatedPlayerId() {
+  const value = els.playerId.value.trim();
+  if (!/^[0-9]{5,20}$/.test(value)) {
+    showToast("Enter a valid numeric BGMI Player ID (5–20 digits).");
+    els.playerId.focus();
+    return null;
+  }
+  return value;
+}
+
+function buildUPIParams(pack, playerId) {
+  const note = `BGMI ${pack.uc} UC - ID ${playerId}`;
+  return new URLSearchParams({
+    pa: CONFIG.upiID,
+    pn: CONFIG.payeeName,
+    am: String(pack.price),
+    cu: "INR",
+    tn: note
+  }).toString();
+}
+
+function openUPIApp(app) {
+  const playerId = getValidatedPlayerId();
+  if (!playerId) return;
+
+  const pack = PACKS[state.selectedIndex];
+  const params = buildUPIParams(pack, playerId);
+
+  let url = `upi://pay?${params}`;
+  if (app === "phonepe") {
+    url = `phonepe://pay?${params}`;
+  } else if (app === "whatsapp") {
+    url = `whatsapp://upi/pay?${params}`;
+  }
+
+  window.location.href = url;
+  showToast(`Opening ${app === "phonepe" ? "PhonePe" : app === "whatsapp" ? "WhatsApp Pay" : "UPI app"}...`);
+}
+
+function handleCheckout() {
+  const playerId = getValidatedPlayerId();
+  if (!playerId) return;
+
+  const pack = PACKS[state.selectedIndex];
+  els.paymentSummary.textContent =
+    `${pack.uc.toLocaleString("en-IN")} UC • ${formatINR(pack.price)} • Player ID: ${playerId}`;
+
+  els.payment.style.display = "block";
+  els.payment.scrollIntoView({ behavior: "smooth" });
+  startSessionTimer();
+}
+
+async function handleCopyUPI() {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(CONFIG.upiID);
+      showToast("UPI ID copied!");
+      return;
+    }
+  } catch (_) {}
+  showToast(`UPI ID: ${CONFIG.upiID}`);
+}
+
+async function handleSendOrder() {
+  const playerId = getValidatedPlayerId();
+  if (!playerId) return;
+
+  if (state.secondsLeft <= 0) {
+    showToast("Session expired. Click Continue to Payment to refresh.");
+    return;
+  }
+
+  const pack = PACKS[state.selectedIndex];
+  const message = [
+    "UNIPIN BGMI UC ORDER",
+    `Player ID: ${playerId}`,
+    `UC Package: ${pack.uc.toLocaleString("en-IN")} UC`,
+    `Package Price: ${formatINR(pack.price)}`,
+    `Payment Method: ${state.method === "qr" ? "QR Code" : "UPI ID / App"}`,
+    `UPI ID: ${CONFIG.upiID}`,
+    "Please verify my payment and process my order."
+  ].join("\n");
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(message);
+      showToast("Order details copied! Paste in Telegram.");
+    }
+  } catch (_) {}
+
+  const tgUrl = `https://t.me/${CONFIG.telegramUsername}`;
+  window.open(tgUrl, "_blank", "noopener,noreferrer");
+}
+
+els.packGrid.addEventListener("click", (event) => {
+  const card = event.target.closest(".pack");
+  if (!card) return;
+  state.selectedIndex = Number(card.dataset.index);
+  updateSummary();
+  renderPacks();
+});
+
+els.search.addEventListener("input", renderPacks);
+els.playerId.addEventListener("input", () => {
+  els.playerId.value = els.playerId.value.replace(/[^0-9]/g, "");
+});
+els.checkoutBtn.addEventListener("click", handleCheckout);
+els.qrBtn.addEventListener("click", () => choosePaymentMethod("qr"));
+els.upiBtn.addEventListener("click", () => choosePaymentMethod("upi"));
+els.copyUpiBtn.addEventListener("click", handleCopyUPI);
+els.phonePeBtn.addEventListener("click", () => openUPIApp("phonepe"));
+els.waPayBtn.addEventListener("click", () => openUPIApp("whatsapp"));
+els.anyUpiBtn.addEventListener("click", () => openUPIApp("generic"));
+els.sendOrderBtn.addEventListener("click", handleSendOrder);
+els.signInBtn.addEventListener("click", () => showToast("Welcome to UniPin"));
+els.exploreBtn.addEventListener("click", () => {
+  document.getElementById("store").scrollIntoView({ behavior: "smooth" });
+});
+
+els.upiDisplay.textContent = CONFIG.upiID;
+renderPacks();
+updateSummary();
+</script>
+</body>
+</html>
